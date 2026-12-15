@@ -58,6 +58,9 @@ parse_startup_opt (int key, char *arg, struct argp_state *state)
 	{
 	  /* OK, accept an explicit mount point.  */
 	  opts->mountpoint = strdup (arg);
+	  if (!opts->mountpoint)
+	    argp_failure (state, 2, errno, "Failed to allocate memory for"
+			  " mountpoint");
 	  return 0;
 	}
       else
@@ -78,6 +81,9 @@ parse_startup_opt (int key, char *arg, struct argp_state *state)
 	}
       /* Make up a fake mountpint to appease the program.  We use an empty string.  */
       opts->mountpoint = strdup ("");
+      if (!opts->mountpoint)
+	argp_failure (state, 2, errno, "Failed to allocate memory for"
+		      " mountpoint");
       mach_port_deallocate (mach_task_self (), bootstrap_port);
       return 0;
 
